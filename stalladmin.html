@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="stalladmin.css" />
+  </head>
+  <body>
+    <header class="header">
+      <!-- LEFT -->
+      <div class="logo">
+        <div class="icon">📚</div>
+        <div class="text">
+          <h2>Bhubaneswar Book Fair</h2>
+          <span>2026 Edition</span>
+        </div>
+      </div>
+
+      <!-- CENTER NAV -->
+      <nav id="navMenu">
+        <a href="./index.html">Home</a>
+        <!-- <a href="#">About Fair</a>
+        <a href="#">Book Slot</a> -->
+        <a href="./mybooking.html">My Bookings</a>
+        <a href="./stalladmin.html" class="active">Stall Admin</a>
+      </nav>
+
+      <!-- RIGHT -->
+      <div class="right-section">
+        <button class="login" id="logoutBtn">Logout</button>
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">☰</div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- TITLE -->
+      <h1 class="fade-up">Stall Allocation Dashboard</h1>
+      <h3 class="fade-up">Admin Panel - Bhubaneswar Book Fair 2026</h3>
+
+      <!-- STATS -->
+      <div class="stats fade-up">
+        <div class="card blue">
+          <h2>500</h2>
+          <p>Total Stalls</p>
+        </div>
+
+        <div class="card green">
+          <h2>1</h2>
+          <p>Booked</p>
+        </div>
+
+        <div class="card orange">
+          <h2>499</h2>
+          <p>Available</p>
+        </div>
+
+        <div class="card red">
+          <h2>₹0.3L</h2>
+          <p>Revenue</p>
+        </div>
+      </div>
+
+      <!-- STALL MAP -->
+      <div class="layout fade-up">
+        <h2>Stall Layout Map</h2>
+
+        <div class="sections">
+          <div class="section">
+            <h4>Section A</h4>
+            <div class="grid">
+              <div>A1</div>
+              <div>A2</div>
+              <div>A3</div>
+              <div>A4</div>
+              <div>A5</div>
+              <div>A6</div>
+              <div>A7</div>
+              <div>A8</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h4>Section B</h4>
+            <div class="grid">
+              <div>B1</div>
+              <div>B2</div>
+              <div>B3</div>
+              <div>B4</div>
+              <div>B5</div>
+              <div>B6</div>
+              <div>B7</div>
+              <div>B8</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h4>Section C</h4>
+            <div class="grid">
+              <div>C1</div>
+              <div>C2</div>
+              <div>C3</div>
+              <div>C4</div>
+              <div>C5</div>
+              <div>C6</div>
+              <div>C7</div>
+              <div>C8</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h4>Section D</h4>
+            <div class="grid">
+              <div>D1</div>
+              <div>D2</div>
+              <div>D3</div>
+              <div>D4</div>
+              <div>D5</div>
+              <div>D6</div>
+              <div>D7</div>
+              <div>D8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALLOCATION DETAILS -->
+      <div class="allocation fade-up">
+        <h2>Allocation Details</h2>
+
+        <div class="controls">
+          <input
+            type="text"
+            id="search"
+            placeholder="Search by company, stall number..."
+          />
+          <select id="category">
+            <option value="all">All Categories</option>
+            <option value="regional">Fiction</option>
+            <option value="national">Non-Fiction</option>
+            <option value="national">Academic & Educational</option>
+            <option value="national">Children's Books</option>
+            <option value="national">Regional language Books</option>
+            <option value="national">Comic & Graphic Nobels</option>
+            <option value="national">Religious & Spiritual</option>
+             <option value="national">Mixed Collection</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Stall</th>
+                <th>Company</th>
+                <th>Contact</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="tableData">
+              <tr>
+                <td data-label="Stall">A2</td>
+                <td data-label="Company">ABC Pvt Ltd</td>
+                <td data-label="Contact">9876543210</td>
+                <td data-label="Category">regional</td>
+                <td data-label="Type">Standard</td>
+                <td class="price" data-label="Amount">₹25,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="stalladmin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="mybooking.css" />
+  </head>
+  <body>
+    <header class="header">
+      <!-- LEFT -->
+      <div class="logo">
+        <div class="icon">📚</div>
+        <div class="text">
+          <h2>Bhubaneswar Book Fair</h2>
+          <span>2026 Edition</span>
+        </div>
+      </div>
+
+      <!-- CENTER NAV -->
+      <nav id="navMenu">
+        <a href="./index.html">Home</a>
+        <!-- <a href="#">About Fair</a>
+        <a href="#">Book Slot</a> -->
+        <a href="./mybooking.html" class="active">My Bookings</a>
+        <a href="./stalladmin.html">Stall Admin</a>
+      </nav>
+
+      <!-- RIGHT -->
+      <div class="right-section">
+        <button class="login" id="logoutBtn">Logout</button>
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">☰</div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <div class="container">
+      <h1 class="animate">My Bookings</h1>
+      <h3 class="animate">You have 1 active booking</h3>
+
+      <!-- BOOKING CARD -->
+      <div class="card animate">
+        <div class="card-header">
+          <div>
+            <h2>Booking ID: BBF1775305605117</h2>
+            <p>Stall #S462</p>
+          </div>
+          <span class="status">Payment Completed</span>
+        </div>
+
+        <div class="color">
+          <div class="details">
+            <div>
+              <h4>Stall Details</h4>
+              <p>Standard Stall</p>
+            </div>
+
+            <div>
+              <h4>Duration</h4>
+              <p>April 20-24, 2026 (5 Days)</p>
+            </div>
+
+            <div>
+              <h4>Location</h4>
+              <p>Exhibition Ground</p>
+            </div>
+          </div>
+
+          <!-- COMPANY -->
+          <div class="company">
+            <h4>Company Info</h4>
+            <p>Name: Demo Company</p>
+            <p>Email: demo@gmail.com</p>
+            <p>Contact: Asish</p>
+          </div>
+
+          <div class="footer">
+            <h2>₹25,000</h2>
+            <button id="downloadBtn">Download Receipt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HELP BOX -->
+      <div class="help animate">
+        <h3>Need Help?</h3>
+        <p>Contact support for booking queries</p>
+        <p>Email: support@bbfair.com</p>
+        <p>Phone: +91 1800-XXX-XXXX</p>
+      </div>
+    </div>
+
+    <script src="mybooking.js"></script>
+  </body>
+</html>

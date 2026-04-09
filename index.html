@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhubaneswer Book Fair</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <div class="icon">📚</div>
+        <div>
+          <h2>Bhubaneswar Book Fair</h2>
+          <span>2026 Edition</span>
+        </div>
+      </div>
+      <!-- HAMBURGER -->
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <nav id="navMenu">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./about.html">About Fair</a>
+        <a href="./booking.html">Book Slot</a>
+        <button class="login mobile-login" onclick="goToLogin()">Login</button>
+      </nav>
+
+      <!-- <button class="login">Login</button> -->
+      <button class="login desktop-login" onclick="goToLogin()">Login</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="overlay"></div>
+
+      <div class="hero-content">
+        <h1>Bhubaneswar Book Fair 2026</h1>
+        <p>Celebrating 25 Years of Literary Excellence</p>
+
+        <div class="buttons">
+          <button class="primary" onclick="goToBooking()">
+            Book Your Stall Now
+          </button>
+          <button class="secondary">Explore Events</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+      <div class="stat">
+        <div class="icon">📅</div>
+        <h2>10 Days</h2>
+        <p>Duration</p>
+      </div>
+
+      <div class="stat">
+        <div class="icon">📍</div>
+        <h2>500+</h2>
+        <p>Stalls</p>
+      </div>
+
+      <div class="stat">
+        <div class="icon">👥</div>
+        <h2>2M+</h2>
+        <p>Visitors</p>
+      </div>
+
+      <div class="stat">
+        <div class="icon">📖</div>
+        <h2>50K+</h2>
+        <p>Books</p>
+      </div>
+    </section>
+
+    <!-- WHY JOIN -->
+    <section class="why">
+      <h1>Why Join Us?</h1>
+
+      <div class="cards">
+        <!-- CARD 1 -->
+        <div class="why-card purple">
+          <div class="card-icon">⭐</div>
+          <h3>Prime Location</h3>
+          <p>
+            Located at the heart of Bhubaneswar with easy access to public
+            transport. Premium stalls ensure maximum visibility.
+          </p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="why-card blue">
+          <div class="card-icon">🏅</div>
+          <h3>Award-Winning Event</h3>
+          <p>
+            Recognized as the best book fair in Eastern India for 5 years. Join
+            a legacy of excellence.
+          </p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="why-card orange">
+          <div class="card-icon">👨‍👩‍👧</div>
+          <h3>Huge Audience</h3>
+          <p>
+            Connect with millions of readers, publishers, and authors across
+            India.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Banner -->
+    <section class="banner">
+      <div class="banner-content">
+        <h1 class="banner-title">Bhubaneswar Book Fair 2026</h1>
+        <p>Don't miss this opportunity! Limited stalls available.</p>
+        <button onclick="goToBooking()">Register Now</button>
+      </div>
+    </section>
+
+    <!-- Featured Events -->
+    <section class="events">
+      <h1>Featured Events</h1>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🎤</div>
+          <h2>Author Talks</h2>
+          <p>
+            Meet renowned authors from across India. Daily sessions from 10 AM
+            to 6 PM.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎭</div>
+          <h2>Cultural Programs</h2>
+          <p>
+            Experience traditional Odissi dance, music performances, and theater
+            shows.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">👨‍🏫</div>
+          <h2>Workshops</h2>
+          <p>
+            Writing workshops, book binding demos, and literature discussions
+            for all ages.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- About -->
+        <div class="footer-box">
+          <h2>Book Fair 2026</h2>
+          <p>
+            Join the biggest book fair in Bhubaneswar. Explore books, meet
+            authors, and book your stalls today!
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./booking.html">Book slot</a></li>
+            <li><a href="./booking.html">Register</a></li>
+          </ul>
+        </div>
+
+        <!-- Event Info -->
+        <div class="footer-box">
+          <h3>Event Info</h3>
+          <p>📅 Date: Jan 10 - Jan 20, 2026</p>
+          <p>📍 Location: Bhubaneswar, Odisha</p>
+          <p>⏰ Time: 10 AM - 9 PM</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>📧 info@bookfair.com</p>
+          <p>📞 +91 98765 43210</p>
+
+          <div class="socials">
+            <a href="#">🌐</a>
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2026 Book Fair. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

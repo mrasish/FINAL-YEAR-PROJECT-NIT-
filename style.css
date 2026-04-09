@@ -1,0 +1,707 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+  position: relative;
+  z-index: 1001;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo .icon {
+  font-size: 28px;
+}
+
+.logo h2 {
+  font-size: 18px;
+}
+
+.logo span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ACTIVE BUTTON */
+nav a.active {
+  background: white;
+  color: #6a11cb;
+}
+/* LOGIN BUTTON */
+.login {
+  background: orange;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+/* NAV CENTER (DESKTOP) */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* LOGIN VISIBILITY */
+.desktop-login {
+  display: block;
+}
+
+.mobile-login {
+  display: none;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+  .desktop-login {
+    display: none; /* ❌ hide desktop login */
+  }
+
+  .mobile-login {
+    display: block; /* ✅ show only inside menu */
+  }
+}
+/* MOBILE NAV STYLE */
+@media (max-width: 768px) {
+ nav {
+    position: absolute;       /* Good for dropdown */
+    top: 65px;                /* Fine, aligns below header */
+    left: 0;
+    width: 100%;
+    background: #6a11cb;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    display: none;            /* Hidden by default ✔ */
+    z-index: 1000;            /* Good, above page content */
+}
+
+nav.active {
+    display: flex;            /* Shows menu when active ✔ */
+}
+
+  .menu-toggle {
+    display: block;
+  }
+}
+body {
+  background: #fff;
+  /* overflow-x: hidden; */
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 1s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0.4)
+  );
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #39eae1;
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 25px;
+}
+
+.primary {
+  background: rgb(216, 50, 183);
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.secondary {
+  background: rgb(59, 171, 162);
+  border: 2px solid white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  color: white;
+  font-weight: 600;
+}
+.primary:hover {
+  background: white;
+  color: rgb(59, 171, 162);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(216, 50, 183, 0.5);
+}
+
+.secondary:hover {
+  background: white;
+  color: rgb(59, 171, 162);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(59, 171, 162, 0.5);
+}
+/* MOBILE */
+/* HAMBURGER DEFAULT (HIDDEN) */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+/* 📱 SHOW HAMBURGER IN MOBILE */
+@media (max-width: 770px) {
+  .menu-toggle {
+    display: block; /* ✅ SHOW */
+  }
+}
+
+@media (max-width: 768px) {
+  nav a,
+  .mobile-login {
+    width: 90%;
+    text-align: center;
+    padding: 12px;
+    border-radius: 20px;
+  }
+  .header {
+    position: relative;
+  }
+
+  .mobile-login {
+    border: none;
+    background: orange;
+    color: white;
+    cursor: pointer;
+  }
+
+  .mobile-login:hover {
+    background: #ff8c00;
+  }
+}
+@media (max-width: 768px) {
+  nav {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #6a11cb;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    display: none;
+    z-index: 1000;
+  }
+
+  nav.active {
+    display: flex;
+  }
+}
+/* MOBILE */
+@media (max-width: 768px) {
+  .mobile-login {
+    display: block;
+    width: 90%; /* ✅ same as nav links */
+    padding: 12px;
+    margin-top: 10px;
+    text-align: center;
+    border-radius: 20px; /* match nav */
+    background: orange;
+    color: white;
+    font-size: 16px;
+  }
+}
+img,
+section,
+div {
+  max-width: 100%;
+}
+.stats {
+  margin: 60px auto;
+  width: 90%;
+  max-width: 1200px;
+  background: linear-gradient(90deg, #7c3aed, #2563eb);
+  border-radius: 30px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 60px 30px; /* 🔥 increased */
+  color: white;
+  text-align: center;
+  flex-wrap: wrap;
+  min-height: 250px; /* 🔥 height increased */
+}
+
+.stat {
+  flex: 1;
+  min-width: 180px;
+  padding: 20px;
+}
+
+.stat .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.stat h2 {
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+.stat p {
+  font-size: 16px;
+}
+
+/* WHY SECTION */
+.why {
+  text-align: center;
+  padding: 20px 20px;
+}
+
+.why h1 {
+  font-size: 40px;
+  color: #6d28d9;
+  margin-bottom: 60px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.why-card {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  width: 380px; /* 🔥 increased width */
+  text-align: left;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  border-top: 5px solid;
+  transition: all 0.4s ease;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1);
+}
+
+/* 🔥 HOVER EFFECT */
+.why-card:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.05);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* COLOR CHANGE ON HOVER */
+.why-card.purple:hover {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: white;
+}
+
+.why-card.blue:hover {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+}
+
+.why-card.orange:hover {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: white;
+}
+
+/* TEXT COLOR FIX ON HOVER */
+.why-card:hover p {
+  color: #f1f5f9;
+}
+/* Tablet */
+@media (max-width: 992px) {
+  .why-card {
+    width: 320px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .why-card {
+    width: 90%;
+  }
+}
+
+/* CARD COLORS */
+.purple {
+  border-color: #7c3aed;
+}
+
+.blue {
+  border-color: #2563eb;
+}
+
+.orange {
+  border-color: #f97316;
+}
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+/* TEXT */
+.cards h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #555;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .stats {
+    padding: 50px 20px;
+    min-height: 220px;
+  }
+
+  .stat h2 {
+    font-size: 30px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .stats {
+    flex-direction: column;
+    gap: 25px;
+    padding: 40px 20px;
+    min-height: auto;
+  }
+
+  .stat {
+    width: 100%;
+  }
+
+  .stat h2 {
+    font-size: 28px;
+  }
+
+  .stat .icon {
+    font-size: 32px;
+  }
+}
+
+/* Banner */
+.banner {
+  background: linear-gradient(90deg, #ff9800, #ff5f6d);
+  margin: 40px 40px; /* space from top + left + right */
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Inner content */
+.banner-content {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  padding: 50px 20px; /* space inside */
+}
+
+/* Heading */
+.banner-title {
+  font-size: 36px;
+  margin-bottom: 20px; /* space below heading */
+}
+
+/* Paragraph */
+.banner p {
+  font-size: 20px;
+  margin-bottom: 30px; /* space above button */
+}
+
+/* Button */
+.banner button {
+  background: white;
+  color: #ff5f6d;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.banner button:hover {
+  background: #2c2f8f;
+  color: white;
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .banner {
+    margin: 20px 10px;
+  }
+
+  .banner-content {
+    padding: 40px 15px;
+  }
+
+  .banner-title {
+    font-size: 24px;
+  }
+
+  .banner p {
+    font-size: 16px;
+  }
+}
+/* Events Section */
+.events {
+  background: linear-gradient(180deg, #4b2c91, #2c2f8f);
+  padding: 60px 20px;
+  text-align: center;
+  color: white;
+}
+
+.events h1 {
+  font-size: 40px;
+  margin-bottom: 40px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 20px;
+  width: 300px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  /* background: rgba(255, 255, 255, 0.2); */
+  background: rgb(236, 171, 171);
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: white;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+  .events h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .banner p {
+    font-size: 16px;
+  }
+
+  .banner button {
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+}
+/* SCROLL ANIMATION BASE */
+section {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.8s ease;
+}
+
+/* ACTIVE CLASS (when visible) */
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: smooth animation for cards too */
+.card,
+.why-card,
+.stat,
+.footer-box {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.7s ease;
+}
+
+.card.show,
+.why-card.show,
+.stat.show,
+.footer-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.footer {
+  /* background: linear-gradient(180deg, #2c2f8f, #4b2c91); */
+  background: rgb(83, 162, 173);
+  color: white;
+  padding-top: 50px;
+  margin-top: 50px;
+}
+
+/* Container */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 0 40px 40px;
+}
+
+/* Each box */
+.footer-box {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-box h2,
+.footer-box h3 {
+  margin-bottom: 15px;
+}
+
+.footer-box p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Links */
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-box ul li {
+  margin-bottom: 10px;
+}
+
+.footer-box ul li a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.footer-box ul li a:hover {
+  color: #ff9800;
+}
+
+/* Social icons */
+.socials {
+  margin-top: 10px;
+}
+
+.socials a {
+  margin-right: 10px;
+  font-size: 20px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.socials a:hover {
+  color: #ff9800;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    padding: 0 20px 30px;
+    flex-direction: column;
+  }
+
+  .footer-box {
+    text-align: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+}

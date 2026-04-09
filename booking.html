@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Slot</title>
+    <link rel="stylesheet" href="booking.css" />
+  </head>
+  <body>
+   
+    <header class="header animate">
+      <div class="logo">
+        <div class="icon">📚</div>
+        <div>
+          <h2>Bhubaneswar Book Fair</h2>
+          <span>2026 Edition</span>
+        </div>
+      </div>
+
+      <!-- Hamburger -->
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+      <!-- Nav -->
+      <nav id="navMenu">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About Fair</a>
+        <a href="./booking.html" class="active">Book Slot</a>
+        <button class="login mobile-login" onclick="goToLogin()">Login</button>
+      </nav>
+
+      <!-- Desktop Login -->
+      <button class="login desktop-login" onclick="goToLogin()">Login</button>
+    </header>
+
+    <!-- TOP -->
+    <div class="top-section animate">
+      <h1>Book Your Stall</h1>
+      <p>Secure your spot at India's premier book fair</p>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps animate">
+      <div class="circle active">1</div>
+      <div class="line"></div>
+      <div class="circle">2</div>
+      <div class="line"></div>
+      <div class="circle">3</div>
+    </div>
+
+    <!-- HEADING -->
+    <h1 class="heading animate">Select Your Stall Type</h1>
+
+    <!-- CARDS -->
+    <div class="container animate">
+      <!-- STANDARD -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Standard Stall</h2>
+          <div class="price">₹25,000</div>
+        </div>
+
+        <div class="size">10x10 ft</div>
+
+        <ul class="features">
+          <li><span class="tick">✔</span> Basic Setup</li>
+          <li><span class="tick">✔</span> Electricity</li>
+          <li><span class="tick">✔</span> 2 Chairs</li>
+          <li><span class="tick">✔</span> Table</li>
+        </ul>
+
+        <button class="btn" onclick="selectStall('Standard', 25000)">
+          Select This Stall
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Premium Stall</h2>
+          <div class="price">₹45,000</div>
+        </div>
+
+        <div class="size">15x15 ft</div>
+
+        <ul class="features">
+          <li><span class="tick">✔</span> Premium Location</li>
+          <li><span class="tick">✔</span> AC</li>
+          <li><span class="tick">✔</span> 4 Chairs</li>
+          <li><span class="tick">✔</span> Display Shelves</li>
+          <li><span class="tick">✔</span> Electricity</li>
+        </ul>
+
+        <button class="btn" onclick="selectStall('Premium', 45000)">
+          Select This Stall
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Premium Stall</h2>
+          <div class="price">₹75,000</div>
+        </div>
+
+        <div class="size">20x20 ft ft</div>
+
+        <ul class="features">
+          <li><span class="tick">✔</span> Corner Location</li>
+          <li><span class="tick">✔</span> AC</li>
+          <li><span class="tick">✔</span> 6 Chairs</li>
+          <li><span class="tick">✔</span>Custom Shelves</li>
+          <li><span class="tick">✔</span> Storage</li>
+          <li><span class="tick">✔</span>Premium Lighting</li>
+        </ul>
+
+        <button class="btn" onclick="selectStall('Premium Plus', 75000)">
+          Select This Stall
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2>Premium Stall</h2>
+          <div class="price">₹15,0000</div>
+        </div>
+
+        <div class="size">30x30 ft</div>
+
+        <ul class="features">
+          <li><span class="tick">✔</span> Main Entrance</li>
+          <li><span class="tick">✔</span> Full AC</li>
+          <li><span class="tick">✔</span> 10 Chairs</li>
+          <li><span class="tick">✔</span> Custom Design</li>
+          <li><span class="tick">✔</span> Storage Room</li>
+          <li><span class="tick">✔</span> 3D Signage</li>
+        </ul>
+
+        <button class="btn" onclick="selectStall('VIP Stall', 150000)">
+          Select This Stall
+        </button>
+      </div>
+    </div>
+
+    <div class="form-container animate" id="formBox">
+      <h2>Booking Details</h2>
+
+      <!-- COMPANY -->
+      <div class="input-group">
+        <label>Company/Organization Name *</label>
+        <input
+          type="text"
+          placeholder="Enter Company Name"
+          id="company"
+          required
+        />
+        <small class="error-text"></small>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="input-group">
+        <label>Contact Person Name *</label>
+        <input type="text" placeholder="Enter Your Name" id="person" required />
+        <small class="error-text"></small>
+      </div>
+
+      <!-- EMAIL + PHONE -->
+      <div class="flex">
+        <div class="input-group">
+          <label>Email Address *</label>
+          <input
+            type="email"
+            placeholder="email@gmail.com"
+            id="email"
+            required
+          />
+          <small class="error-text"></small>
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number *</label>
+          <input type="text" placeholder="+91 xxxxxxxxxx" id="phone" required />
+          <small class="error-text"></small>
+        </div>
+      </div>
+
+      <!-- CATEGORY -->
+      <div class="input-group">
+        <label>Book Category *</label>
+        <select id="category">
+          <option value="">Select Category</option>
+          <option>Fiction</option>
+          <option>Non-Fiction</option>
+          <option>Academic & Educational</option>
+          <option>Children's Books</option>
+          <option>Regional language Books</option>
+          <option>Comic & Graphic Nobels</option>
+          <option>Religious & Spiritual</option>
+          <option>Mixed Collection</option>
+
+        </select>
+        <small class="error-text"></small>
+      </div>
+
+      <!-- DURATION -->
+      <div class="input-group">
+        <label>Select Duration *</label>
+        <select id="duration">
+          <option value="">Select Duration</option>
+          <option>April 15-19,2026 (5 Day)</option>
+          <option>April 20-24,2026 (5 Day)</option>
+          <option>April 15-24,2026 (Full Event)</option>
+        </select>
+        <small class="error-text"></small>
+      </div>
+      <!-- ERROR MESSAGE -->
+      <p id="errorMsg" class="error"></p>
+
+      <div class="info-row">
+        <span class="label">Selected Stall:</span>
+        <span id="stallName" class="value"></span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Total Amount:</span>
+        <span class="value">₹<span id="stallPrice"></span></span>
+      </div>
+
+      <button class="btn" onclick="proceedPayment()">Proceed to Payment</button>
+    </div>
+    <!-- PAYMENT PAGE -->
+    <div class="payment-container animate" id="paymentBox">
+      <h2>Payment Details</h2>
+
+      <!-- BOOKING SUMMARY -->
+      <div class="summary-box">
+        <h3>Booking Summary</h3>
+        <p><strong>Company:</strong> <span id="summaryCompany"></span></p>
+        <p><strong>Stall Type:</strong> <span id="summaryStall"></span></p>
+        <p><strong>Duration:</strong> <span id="summaryDuration"></span></p>
+        <p><strong>Category:</strong> <span id="summaryCategory"></span></p>
+        <hr />
+        <h3>Total: ₹<span id="summaryPrice"></span></h3>
+      </div>
+
+      <!-- CARD DETAILS -->
+      <div class="input-group">
+        <label>Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" />
+        <small class="error-text"></small>
+      </div>
+
+      <div class="flex">
+        <div class="input-group">
+          <label>Expiry Date</label>
+          <input type="text" id="expiry" placeholder="MM/YY" />
+          <small class="error-text"></small>
+        </div>
+
+        <div class="input-group">
+          <label>CVV</label>
+          <input type="text" id="cvv" placeholder="123" />
+          <small class="error-text"></small>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Cardholder Name</label>
+        <input type="text" id="cardName" placeholder="Name on card" />
+        <small class="error-text"></small>
+      </div>
+
+      <div class="flex">
+        <button class="btn back-btn" onclick="goBack()">Back</button>
+        <button class="btn pay-btn" onclick="completePayment()">
+          Complete Payment
+        </button>
+      </div>
+    </div>
+  
+    <div
+      class="success-container animate"
+      id="successBox"
+      style="display: none"
+    >
+      <!-- TOP GREEN HEADER -->
+      <div class="success-header">
+        <div class="checkmark">✔</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Your stall has been successfully reserved</p>
+      </div>
+
+      <!-- RECEIPT -->
+      <div class="receipt">
+        <h3>Booking Receipt</h3>
+
+        <div class="grid">
+          <div>
+            <p><strong>Booking ID</strong><br /><span id="receiptId"></span></p>
+            <p>
+              <strong>Company Name</strong><br /><span
+                id="receiptCompany"
+              ></span>
+            </p>
+            <p><strong>Email</strong><br /><span id="receiptEmail"></span></p>
+            <p>
+              <strong>Stall Type</strong><br /><span id="receiptStall"></span>
+            </p>
+            <p>
+              <strong>Duration</strong><br /><span id="receiptDuration"></span>
+            </p>
+          </div>
+
+          <div>
+            <p>
+              <strong>Stall Number</strong><br /><span
+                id="receiptStallNo"
+              ></span>
+            </p>
+            <p>
+              <strong>Contact Person</strong><br /><span
+                id="receiptPerson"
+              ></span>
+            </p>
+            <p><strong>Phone</strong><br /><span id="receiptPhone"></span></p>
+            <p>
+              <strong>Category</strong><br /><span id="receiptCategory"></span>
+            </p>
+            <p>
+              <strong>Amount Paid</strong><br /><span
+                class="price"
+                id="receiptAmount"
+              ></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- NEXT STEPS -->
+        <div class="next-steps">
+          <p>✔ You will receive a confirmation email within 24 hours</p>
+          <p>✔ Stall setup can begin 2 days before the fair</p>
+          <p>✔ Contact support@bbfair.org for queries</p>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="success-buttons">
+          <button onclick="downloadReceipt()" class="download-btn">
+            Download Receipt
+          </button>
+          <button onclick="bookAgain()" class="again-btn">
+            Book Another Stall
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer animate">
+      <div class="footer-container">
+        <!-- About -->
+        <div class="footer-box">
+          <h2>Book Fair 2026</h2>
+          <p>
+            Join the biggest book fair in Bhubaneswar. Explore books, meet
+            authors, and book your stalls today!
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./booking.html">Book slot</a></li>
+            <li><a href="./booking.html">Register</a></li>
+          </ul>
+        </div>
+
+        <!-- Event Info -->
+        <div class="footer-box">
+          <h3>Event Info</h3>
+          <p>📅 Date: Jan 10 - Jan 20, 2026</p>
+          <p>📍 Location: Bhubaneswar, Odisha</p>
+          <p>⏰ Time: 10 AM - 9 PM</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>📧 info@bookfair.com</p>
+          <p>📞 +91 98765 43210</p>
+
+          <div class="socials">
+            <a href="#">🌐</a>
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2026 Book Fair. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="booking.js"></script>
+  </body>
+</html>

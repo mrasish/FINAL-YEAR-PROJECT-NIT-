@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ASISH PANEL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <!-- AUTH MODAL -->
+    <div class="auth-modal" id="authModal">
+      <div class="auth-box">
+        <h2 id="authTitle">Admin Login</h2>
+
+        <input type="email" id="email" placeholder="Username" />
+        <div class="password-box">
+          <input type="password" id="password" placeholder="Password" />
+          <span class="toggle-eye" onclick="togglePassword()">👁</span>
+        </div>
+        <label class="remember">
+          <input type="checkbox" id="rememberMe" />
+          Save Password
+        </label>
+
+        <button onclick="login()">Login</button>
+
+        <!-- FORGOT PASSWORD STEP 1 -->
+        <div id="forgotStep1" style="display: none">
+          <h2>Forgot Password</h2>
+          <p style="margin-bottom: 10px">Enter your email address</p>
+          <input
+            type="email"
+            id="forgotEmail"
+            placeholder="Enter email address"
+          />
+          <button onclick="forgotContinue()">Continue</button>
+        </div>
+
+        <!-- FORGOT PASSWORD STEP 2 -->
+        <div id="forgotStep2" style="display: none">
+          <h2>New Password</h2>
+          <p style="margin-bottom: 10px">
+            Please create a new password that you don’t use on any other site.
+          </p>
+          <input
+            type="password"
+            id="newPassword"
+            placeholder="Create new password"
+          />
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+          />
+          <button onclick="changePassword()">Change</button>
+        </div>
+
+        <!-- SIGNUP FORM (NEW DESIGN) -->
+        <div id="signupBox" style="display: none">
+          <h2 class="signup-title">Create Account</h2>
+
+          <input type="text" id="signupName" placeholder="Name" />
+          <input type="email" id="signupEmail" placeholder="Email" />
+          <input type="password" id="signupPassword" placeholder="Password" />
+
+          <button onclick="signup()">Sign Up</button>
+        </div>
+
+        <div class="auth-links">
+          <span onclick="showSignup()">Signup</span> |
+          <span onclick="showForgot()">Forgot Password?</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP MESSAGE -->
+    <div class="popup-msg" id="popupMsg"></div>
+
+    <script src="login.js"></script>
+  </body>
+</html>
